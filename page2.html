@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Just You 💫</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(#0f2027,#203a43,#2c5364);
+  color:white;
+  text-align:center;
+  font-family:sans-serif;
+}
+
+h1{margin-top:120px; font-size:40px;}
+
+p{
+  font-size:20px;
+  line-height:1.6;
+}
+
+button{
+  margin-top:30px;
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  font-size:25px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>You are special 💖</h1>
+
+<p>
+Sach bolu… 😊<br><br>
+Tumhari smile sabse alag hai 😍<br>
+Aur tumhari vibe… next level 💫<br><br>
+Aaj ka din thoda special hai 🎂
+</p>
+
+<button onclick="next()">Continue</button>
+
+<script>
+function next(){
+  window.location.href="page3.html";
+}
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>

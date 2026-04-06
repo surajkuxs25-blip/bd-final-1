@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday 🎂</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:sans-serif;
+  overflow:hidden;
+}
+
+/* 🎬 LETTER */
+.letter{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:300px;
+  padding:20px;
+  background:white;
+  color:black;
+  border-radius:15px;
+  box-shadow:0 0 30px rgba(255,255,255,0.6);
+  transition:0.5s;
+}
+
+.letter.open{
+  transform:translate(-50%,-50%) scale(1);
+}
+
+button{
+  margin-top:200px;
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* photo */
+img{
+  width:260px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 0 30px rgba(255,255,255,0.5);
+}
+
+/* 🎆 FIREWORK */
+.fire{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  animation:boom 1s forwards;
+}
+
+@keyframes boom{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="openLetter()">Open Letter 💌</button>
+
+<div class="letter" id="letter">
+  <h3>💖 For You</h3>
+  <p id="msg"></p>
+  <img src="photo.jpg">
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+
+let text="Aaj ka din sirf tumhare liye hai 🎂💖\n\n" +
+"Tum sirf special nahi ho…\n" +
+"tum wo reason ho jo har din ko better bana deta hai 😊\n\n" +
+"Tumhari smile ek choti si magic hai 😍\n" +
+"jo har cheez ko beautiful bana deti hai ✨\n\n" +
+"Bas hamesha aise hi khush rehna 💖\n" +
+"Because you truly deserve the best 🎉";
+
+let i=0;
+
+function openLetter(){
+  document.getElementById("letter").classList.add("open");
+  document.getElementById("music").play();
+  type();
+  setTimeout(startBlast,2000);
+}
+
+function type(){
+  if(i<text.length){
+    document.getElementById("msg").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,40);
+  }
+}
+
+/* 🎆 CINEMATIC BLAST */
+function startBlast(){
+  setInterval(()=>{
+    let x=Math.random()*window.innerWidth;
+    let y=Math.random()*window.innerHeight/2;
+
+    for(let i=0;i<50;i++){
+      let f=document.createElement("div");
+      f.className="fire";
+
+      let angle=Math.random()*2*Math.PI;
+      let dist=200;
+
+      f.style.left=x+"px";
+      f.style.top=y+"px";
+      f.style.background=`hsl(${Math.random()*360},100%,50%)`;
+      f.style.setProperty('--x',Math.cos(angle)*dist+"px");
+      f.style.setProperty('--y',Math.sin(angle)*dist+"px");
+
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1000);
+    }
+  },600);
+}
+
+</script>
+
+</body>
+</html>
